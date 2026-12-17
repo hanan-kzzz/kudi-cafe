@@ -21,7 +21,7 @@ const logo=<img className="logo" alt="KUDI" src="/logo.webp"/>
 const cup=<svg className="cup" viewBox="0 0 80 90" aria-hidden="true"><path className="steam" d="M32 31q6-7 0-13t2-12m9 23q6-6 1-11t1-10m8 24q5-5 1-10"/><path d="M19 39q19-5 42 0l-6 39q-14 5-30 0zM19 39q18 6 42 0M21 48q18 4 38 0M27 50l4 25m4-24 2 25m7-25-1 25m10-26-4 25M8 80q31 8 64 0"/></svg>
 const links=<><a href="tel:+918921558418">+91 8921558418</a><a href="https://www.instagram.com/kudi.cafe/">@kudi.cafe ↗</a></>
 function App(){
- const [i,set]=useState(0),[,name,desc,price]=data.items[i]
+ const [i,set]=useState(0),[,name,desc,price,,photo]=data.items[i]
  const [page,setPage]=useState(currentPage)
  const home=page==='/'
  const nav=<nav>{Object.entries(routes).map(([path,label])=><a key={path} href={path} aria-current={page===path?'page':undefined}>{label}</a>)}</nav>
@@ -89,8 +89,8 @@ function App(){
  {(home||page==='/story')&&<section id="story"><img loading="lazy" width="412" height="412" src="/6.webp" alt="Sunlit wooden tables"/><article><small>Our story　 /　 Alanallur, Kerala</small><h2>More than <em>a cup.</em></h2><p>In the heart of Alanallur, KUDI is a space for slow mornings, long conversations and little moments of happiness. Come for the coffee, discover a book and stay for the company.</p>{home&&<a className="more" href="/story">Read our story →</a>}
  <svg className="ink" viewBox="0 0 330 85"><path d="M5 23h34l-5 49H11zM7 32h30M16 17q-6-7 1-12M65 35h49v35H65q-10-5 0-11h45M65 47h45M65 35l-4 12 4 12M135 36h43q0 30-21 30t-22-30M178 39c23-7 13 22-3 17M130 70h58M210 17h32v38h-32zM210 55v21m32-21v21m-25-53v24m9-24v24m9-24v24M267 76l46-65m-34 48q-22-12-10-29 12 9 10 29 14-20 35-13-9 17-35 13m16-22q-14-19 1-31l-1 31q9-17 30-15-10 17-30 15"/></svg></article></section>}
  {page==='/menu'&&<Catalogue/>}
- {home&&<section id="menu"><article><small>Sample menu · Prices pending</small><h2>Menu</h2>{data.items.map(([cat],j)=><button key={cat} aria-pressed={i===j} onClick={()=>set(j)}>{cat}</button>)}</article>
- <article key={i} aria-live="polite"><img loading="lazy" width="412" height="412" src={'/'+i+'.webp'} alt={name!}/><h3>{name} {price!=null?'₹'+price:''}</h3>{desc}<a className="more" href="/menu">View full menu →</a></article></section>}
+ {home&&<section id="menu"><article><small>Sample menu · Prices pending</small><h2>Menu</h2>{data.items.map(([cat],j)=>data.items.findIndex(row=>row[0]===cat)===j&&<button key={cat} aria-pressed={i===j} onClick={()=>set(j)}>{cat}</button>)}</article>
+ <article key={i} aria-live="polite"><img loading="lazy" width="412" height="412" src={photo!} alt={name!}/><h3>{name} {price!=null?'₹'+price:''}</h3>{desc}<a className="more" href="/menu">View full menu →</a></article></section>}
  {(home||page==='/space')&&<div id="space">{home&&<a className="more" href="/space">Explore the space →</a>}<small>The space　 /　 Illustrative imagery</small><h2>Find your <em>corner.</em></h2><div className="track">{[6,7,0,4,8].map((j,k)=><img loading="lazy" key={j} src={'/'+j+'.webp'} alt={['Interior','Reading chair','Tea','Fritters','Evening'][k]}/>)}</div></div>}
  {(home||page==='/story')&&<div id="books">{cup}<div className="book"><i/><i/></div><h2>A cup. A book. <em>A moment.</em></h2></div>}
  {(home||page==='/visit')&&<section id="visit"><h2>Let’s have <em>a chai.</em></h2><article>Hospital Junction, Alanallur,<br/>Palakkad, Kerala 678601, India<p>{data.hours||'Call for opening hours'}</p>{links}<a href="https://www.google.com/maps/dir/?api=1&destination=KUDI+Cafe+Hospital+Junction+Alanallur+Kerala+678601">Get directions ↗</a>{home&&<a className="more" href="/visit">Plan your visit →</a>}</article></section>}
@@ -197,7 +197,7 @@ function Catalogue(){
  const [index,show]=useState(0)
  const dialog=React.useRef<HTMLDialogElement>(null)
  const categories=['All',...new Set(data.items.map(row=>String(row[0])))]
- const products=data.items.map(([category,name,description,price,detail],id)=>({category,name,description,price,detail,id}))
+ const products=data.items.map(([category,name,description,price,detail,image],id)=>({category,name,description,price,detail,image,id}))
  const visible=products.filter(item=>filter==='All'||item.category===filter)
  const product=products[index]
  return <section id="menu" className="catalogue">
@@ -207,8 +207,11 @@ function Catalogue(){
      {categories.map(cat=><button key={cat} aria-pressed={filter===cat} onClick={()=>select(cat)}>{cat}</button>)}
    </div>
    <div className="products" aria-live="polite">
-     {visible.map(item=><button className="product" key={item.id} aria-haspopup="dialog" onClick={()=>{show(item.id);dialog.current?.showModal()}}>
-       <img width="412" height="412" loading="lazy" src={'/'+item.id+'.webp'} alt=""/>
+     {visible.map((item,order)=><button className="product" key={filter+'-'+item.id} style={{animationDelay:Math.min(order,5)*38+'ms'}} aria-haspopup="dialog" onClick={()=>{show(item.id)
+         const panel=dialog.current!
+         panel.showModal()
+         panel.scrollTop=0}}>
+       <span className="product-photo"><img width="412" height="412" loading="lazy" src={item.image!} alt=""/></span>
        <strong>{item.name} {item.price!=null?'₹'+item.price:''}</strong>
        <span>{item.description}</span><u>View details ↗</u>
      </button>)}
@@ -216,7 +219,7 @@ function Catalogue(){
    <dialog ref={dialog} aria-labelledby="product-title" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
      <div className="detail">
        <button className="close" aria-label="Close details" onClick={()=>dialog.current?.close()}>×</button>
-       <img src={'/'+product.id+'.webp'} alt={String(product.name)}/>
+       <img src={product.image!} alt={String(product.name)}/>
        <div><small>{product.category} · Sample menu</small>
        <h3 id="product-title">{product.name}</h3>
        <p>{product.description}</p><p>{product.detail}</p>

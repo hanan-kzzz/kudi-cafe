@@ -6,42 +6,145 @@
       "Pulled chai",
       "Strong black tea, milk and a soft crown of foam.",
       null,
-      "Served hot. Pulling the tea between two vessels blends the milk and tea and gives each sip a light, airy finish."
+      "Served hot. Pulling the tea between two vessels blends the milk and tea and gives each sip a light, airy finish.",
+      "/0.webp"
     ],
     [
       "Coffee",
       "Cappuccino",
       "Espresso under a thick layer of steamed milk.",
       null,
-      "Served hot. The espresso comes through first, followed by the sweetness of steamed milk and a spoonful of soft foam."
+      "Served hot. The espresso comes through first, followed by the sweetness of steamed milk and a spoonful of soft foam.",
+      "/1.webp"
     ],
     [
       "Cold Beverages",
       "Mint lime",
       "Fresh lime, crushed mint and plenty of ice.",
       null,
-      "Served over ice. A sharp squeeze of lime gives way to a cool mint finish."
+      "Served over ice. A sharp squeeze of lime gives way to a cool mint finish.",
+      "/2.webp"
     ],
     [
       "Signature Drinks",
       "Iced caramel coffee",
       "Cold coffee with a swirl of caramel.",
       null,
-      "Served cold. Caramel swirls through the coffee for a sweet, mellow finish."
+      "Served cold. Caramel swirls through the coffee for a sweet, mellow finish.",
+      "/3.webp"
     ],
     [
       "Snacks",
       "Pazham pori",
       "Ripe banana in a crisp golden batter.",
       null,
-      "A Kerala tea-time favourite. Bite through the crisp coating to reach the soft, sweet banana inside."
+      "A Kerala tea-time favourite. Bite through the crisp coating to reach the soft, sweet banana inside.",
+      "/4.webp"
     ],
     [
       "Desserts",
       "Chocolate cake",
       "Dark cocoa sponge layered with ganache.",
       null,
-      "Layers of tender cocoa sponge and smooth ganache give this slice a rich chocolate finish."
+      "Layers of tender cocoa sponge and smooth ganache give this slice a rich chocolate finish.",
+      "/5.webp"
+    ],
+    [
+      "Chai",
+      "Sulaimani",
+      "Amber black tea with fresh lemon.",
+      null,
+      "Served hot without milk. A squeeze of lemon brightens the tea and leaves a gently tart finish.",
+      "/products/0.webp"
+    ],
+    [
+      "Chai",
+      "Ginger chai",
+      "Milk tea brewed with crushed ginger.",
+      null,
+      "Fresh ginger simmers with tea leaves and milk for a warming, peppery cup. Try it with a parippu vada.",
+      "/products/1.webp"
+    ],
+    [
+      "Coffee",
+      "Filter coffee",
+      "Strong coffee and hot milk in a brass tumbler.",
+      null,
+      "A slow drip through a metal filter gives the coffee its depth. Pour between the tumbler and bowl to cool it to your liking.",
+      "/products/2.webp"
+    ],
+    [
+      "Coffee",
+      "Espresso",
+      "A short pour with a thin layer of crema.",
+      null,
+      "Served black in a small cup. Pair the concentrated coffee with a spoonful of caramel custard.",
+      "/products/3.webp"
+    ],
+    [
+      "Cold Beverages",
+      "Watermelon juice",
+      "Fresh watermelon blended and served chilled.",
+      null,
+      "Light and juicy, with a wedge of watermelon alongside. A refreshing choice alongside a spicy snack.",
+      "/products/4.webp"
+    ],
+    [
+      "Cold Beverages",
+      "Mango smoothie",
+      "Ripe mango blended with chilled yoghurt.",
+      null,
+      "The tang of yoghurt balances the sweetness of the fruit. Served thick and cold.",
+      "/products/5.webp"
+    ],
+    [
+      "Signature Drinks",
+      "Tender coconut shake",
+      "Young coconut flesh blended with coconut water.",
+      null,
+      "Soft pieces of tender coconut give this chilled drink a creamy texture and a delicate sweetness.",
+      "/products/6.webp"
+    ],
+    [
+      "Signature Drinks",
+      "Iced mocha",
+      "Cold coffee, milk and dark chocolate over ice.",
+      null,
+      "Chocolate lines the glass and slowly blends into the coffee as you stir.",
+      "/products/7.webp"
+    ],
+    [
+      "Snacks",
+      "Parippu vada",
+      "Crunchy lentil fritters with curry leaves.",
+      null,
+      "Coarsely ground split lentils, onion and chilli make these fritters crisp at the edges and soft in the middle.",
+      "/products/8.webp"
+    ],
+    [
+      "Snacks",
+      "Vegetable samosa",
+      "Flaky pastry filled with spiced potato and peas.",
+      null,
+      "Served warm. Break open the golden pastry to let the filling cool while your tea brews.",
+      "/products/9.webp"
+    ],
+    [
+      "Desserts",
+      "Brownie and ice cream",
+      "A warm chocolate brownie with vanilla ice cream.",
+      null,
+      "The scoop melts into the warm brownie, softening the centre while the edges stay chewy.",
+      "/products/10.webp"
+    ],
+    [
+      "Desserts",
+      "Caramel custard",
+      "Silky baked custard with a caramel sauce.",
+      null,
+      "Served chilled. A thin layer of bittersweet caramel runs down the sides of the custard.",
+      "/products/11.webp"
     ]
   ]
 }
+
