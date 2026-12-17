@@ -9,11 +9,7 @@ for(const [width,height] of [[390,844],[1440,900],[320,568],[768,1024],[844,390]
  p.on('pageerror',console.error)
  await p.goto(server.resolvedUrls.local[0])
  await p.waitForSelector('#loader',{state:'hidden'})
- const radio=p.getByRole('button',{name:'Radio'})
- if(await radio.getAttribute('aria-pressed')==='true') await radio.click()
- await radio.click()
- await p.waitForFunction(()=>document.querySelector('audio').currentTime>.1)
- await radio.click()
+ if(await p.locator('audio,.sound').count())throw Error('Unexpected audio player')
  await p.screenshot({path:'check'+width+'.jpg'})
  await p.mouse.wheel(0,height*1.5)
  await p.waitForTimeout(1800)
@@ -22,7 +18,7 @@ for(const [width,height] of [[390,844],[1440,900],[320,568],[768,1024],[844,390]
  await p.waitForTimeout(500)
  await p.getByText('Coffee',{exact:true}).click()
  await p.getByText('Cappuccino',{exact:true}).waitFor()
- console.log(width,await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('audio').paused]))
+ console.log(width,await p.evaluate(()=>document.body.scrollWidth))
  await p.close()
 }
 }finally{await b.close();server.httpServer.close()}

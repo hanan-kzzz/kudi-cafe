@@ -4,6 +4,6 @@ dist/
 /radio*.png
 /Alliyambal-loop.wav
 /art/video-backup/
-/public/syne.wav
+/syne.wav
 /music.py
 .env*

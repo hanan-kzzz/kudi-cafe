@@ -26,7 +26,7 @@ function App(){
  const home=page==='/'
  const nav=<nav>{Object.entries(routes).map(([path,label])=><a key={path} href={path} aria-current={page===path?'page':undefined}>{label}</a>)}</nav>
  useEffect(()=>{
-   function sync(){setPage(currentPage())}
+   function sync(){setOpen(false);setPage(currentPage())}
    function navigate(e:MouseEvent){
      if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
      const a=(e.target as Element).closest('a')
@@ -47,9 +47,35 @@ function App(){
    const context=gsap.context(()=>start())
    return ()=>context.revert()
  },[page])
+ const [open,setOpen]=useState(false)
+ const toggle=React.useRef<HTMLButtonElement>(null)
+ useEffect(()=>{
+   if(!open)return
+   const desktop=matchMedia('(min-width:761px)')
+   function close(){setOpen(false)}
+   function outside(e:Event){if(!toggle.current?.parentElement?.contains(e.target as Node))close()}
+   function escape(e:KeyboardEvent){if(e.key==='Escape'){close();toggle.current?.focus()}}
+   desktop.addEventListener('change',close)
+   document.addEventListener('pointerdown',outside)
+   document.addEventListener('focusin',outside)
+   document.addEventListener('keydown',escape)
+   return ()=>{
+     desktop.removeEventListener('change',close)
+     document.removeEventListener('pointerdown',outside)
+     document.removeEventListener('focusin',outside)
+     document.removeEventListener('keydown',escape)
+   }
+ },[open])
  return <>
  {home&&<div id="loader">{cup}<div>{[...'KUDI'].map((l,j)=><span key={l} style={{animationDelay:j*.08+'s'}}>{l}</span>)}</div></div>}
- <header className={home?"":"inner"}><a href="/">{logo}</a>{nav}</header>
+ <header className={home?"":"inner"} onClick={e=>{if((e.target as Element).closest('a'))setOpen(false)}}>
+   <a href="/">{logo}</a>
+   <button ref={toggle} className="nav-toggle" aria-expanded={open} aria-controls="primary" onClick={()=>setOpen(!open)}>
+     {open?'Close':'Menu'}
+     <svg width="20" height="20" aria-hidden="true" stroke="currentColor" strokeWidth="1.5"><path d={open?'M4 4L16 16M16 4L4 16':'M1 6H19M1 14H19'}/></svg>
+   </button>
+   {React.cloneElement(nav,{id:'primary'})}
+ </header>
  <main key={page} tabIndex={-1} className={home?"":"page"} id="top">
  {home&&<div id="hero">
  <h1>{logo}</h1>
@@ -68,7 +94,7 @@ function App(){
  {(home||page==='/space')&&<div id="space">{home&&<a className="more" href="/space">Explore the space →</a>}<small>The space　 /　 Illustrative imagery</small><h2>Find your <em>corner.</em></h2><div className="track">{[6,7,0,4,8].map((j,k)=><img loading="lazy" key={j} src={'/'+j+'.webp'} alt={['Interior','Reading chair','Tea','Fritters','Evening'][k]}/>)}</div></div>}
  {(home||page==='/story')&&<div id="books">{cup}<div className="book"><i/><i/></div><h2>A cup. A book. <em>A moment.</em></h2></div>}
  {(home||page==='/visit')&&<section id="visit"><h2>Let’s have <em>a chai.</em></h2><article>Hospital Junction, Alanallur,<br/>Palakkad, Kerala 678601, India<p>{data.hours||'Call for opening hours'}</p>{links}<a href="https://www.google.com/maps/dir/?api=1&destination=KUDI+Cafe+Hospital+Junction+Alanallur+Kerala+678601">Get directions ↗</a>{home&&<a className="more" href="/visit">Plan your visit →</a>}</article></section>}
- </main><footer>{nav}{cup}{links}{logo}Coffee • Food • Community　 <em>Sip Our Soul.</em></footer><Sound/></>
+ </main><footer>{nav}{cup}{links}{logo}Coffee • Food • Community　 <em>Sip Our Soul.</em></footer></>
 }
 let firstFrame:HTMLImageElement|undefined
 function start(){
@@ -165,44 +191,6 @@ function start(){
  return ()=>{disposed=true;lenis?.destroy()}
 }
 createRoot(document.getElementById('root')!).render(<App/>)
-
-function Sound(){
- const ref=React.useRef<HTMLAudioElement>(null)
- const automatic=React.useRef(true)
- const [playing,change]=useState(false)
- useEffect(()=>{
-   const audio=ref.current!
-   audio.volume=.35
-   function cleanup(){
-     document.removeEventListener('click',startRadio,true)
-     document.removeEventListener('keydown',startRadio,true)
-   }
-   function startRadio(event?:Event){
-     if(!automatic.current){cleanup();return}
-     if(event?.target instanceof Element && event.target.closest('.sound'))return
-     if(event instanceof KeyboardEvent && (event.repeat||event.ctrlKey||event.metaKey||event.altKey||event.key==='Tab'))return
-     audio.play().then(cleanup).catch(()=>{/* Keep the radio available for a user gesture. */})
-   }
-   document.addEventListener('click',startRadio,true)
-   document.addEventListener('keydown',startRadio,true)
-   startRadio()
-   return cleanup
- },[])
- return <><audio ref={ref} src="/Alliyambal-loop.wav" loop onPlaying={()=>change(true)} onPause={()=>change(false)}/>
- <button className="sound" aria-label="Radio" aria-pressed={playing} title={(playing?'Pause':'Play')+' radio · Alliyambal Kadavil'} onClick={()=>{
-   automatic.current=false
-   const audio=ref.current!
-   if(audio.paused) void audio.play().catch(()=>change(false))
-   else audio.pause()
- }}>
- <span className="cabinet" aria-hidden="true">
-   <span className="grille"/>
-   <span className="panel"><span className="dial">KUDI</span>
-   <span className="knobs"><i/><b/><i>{playing?'Ⅱ':'▶'}</i></span></span>
- </span>
- </button></>
-}
-
 
 function Catalogue(){
  const [filter,select]=useState('All')
