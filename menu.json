@@ -1,0 +1,47 @@
+{
+  "hours": null,
+  "items": [
+    [
+      "Chai",
+      "Pulled chai",
+      "Strong black tea, milk and a soft crown of foam.",
+      null,
+      "Served hot. Pulling the tea between two vessels blends the milk and tea and gives each sip a light, airy finish."
+    ],
+    [
+      "Coffee",
+      "Cappuccino",
+      "Espresso under a thick layer of steamed milk.",
+      null,
+      "Served hot. The espresso comes through first, followed by the sweetness of steamed milk and a spoonful of soft foam."
+    ],
+    [
+      "Cold Beverages",
+      "Mint lime",
+      "Fresh lime, crushed mint and plenty of ice.",
+      null,
+      "Served over ice. A sharp squeeze of lime gives way to a cool mint finish."
+    ],
+    [
+      "Signature Drinks",
+      "Iced caramel coffee",
+      "Cold coffee with a swirl of caramel.",
+      null,
+      "Served cold. Caramel swirls through the coffee for a sweet, mellow finish."
+    ],
+    [
+      "Snacks",
+      "Pazham pori",
+      "Ripe banana in a crisp golden batter.",
+      null,
+      "A Kerala tea-time favourite. Bite through the crisp coating to reach the soft, sweet banana inside."
+    ],
+    [
+      "Desserts",
+      "Chocolate cake",
+      "Dark cocoa sponge layered with ganache.",
+      null,
+      "Layers of tender cocoa sponge and smooth ganache give this slice a rich chocolate finish."
+    ]
+  ]
+}
