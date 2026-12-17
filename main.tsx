@@ -94,7 +94,7 @@ function App(){
  {(home||page==='/space')&&<div id="space">{home&&<a className="more" href="/space">Explore the space →</a>}<small>The space　 /　 Illustrative imagery</small><h2>Find your <em>corner.</em></h2><div className="track">{[6,7,0,4,8].map((j,k)=><img loading="lazy" key={j} src={'/'+j+'.webp'} alt={['Interior','Reading chair','Tea','Fritters','Evening'][k]}/>)}</div></div>}
  {(home||page==='/story')&&<div id="books">{cup}<div className="book"><i/><i/></div><h2>A cup. A book. <em>A moment.</em></h2></div>}
  {(home||page==='/visit')&&<section id="visit"><h2>Let’s have <em>a chai.</em></h2><article>Hospital Junction, Alanallur,<br/>Palakkad, Kerala 678601, India<p>{data.hours||'Call for opening hours'}</p>{links}<a href="https://www.google.com/maps/dir/?api=1&destination=KUDI+Cafe+Hospital+Junction+Alanallur+Kerala+678601">Get directions ↗</a>{home&&<a className="more" href="/visit">Plan your visit →</a>}</article></section>}
- </main><footer>{nav}{cup}{links}{logo}Coffee • Food • Community　 <em>Sip Our Soul.</em></footer></>
+ </main><footer>{nav}{cup}{links}{logo}Coffee • Food • Community　 <em>Sip Our Soul.</em></footer><ContactBar/></>
 }
 let firstFrame:HTMLImageElement|undefined
 function start(){
@@ -227,4 +227,19 @@ function Catalogue(){
      </div>
    </dialog>
  </section>
+}
+
+function ContactBar(){
+ const handset="M6 3H4a2 2 0 0 0-2 2c0 9 8 17 17 17a2 2 0 0 0 2-2v-2.5a1.5 1.5 0 0 0-1-1.4l-4-1.4a1.5 1.5 0 0 0-1.6.4l-1.5 1.6a16 16 0 0 1-5.6-5.6l1.6-1.5a1.5 1.5 0 0 0 .4-1.6L7.9 4A2 2 0 0 0 6 3Z"
+ return <aside className="contact-bar" aria-label="Contact KUDI Café">
+   <a href="https://wa.me/918921558418" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="WhatsApp">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 17.3A10 10 0 1 1 7 20.65L2 22Z"/><path d={handset} transform="translate(6 5.5) scale(.52)" fill="currentColor"/></svg>
+   </a>
+   <a href="tel:+918921558418" aria-label="Call KUDI Café" title="Call KUDI Café">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d={handset}/></svg>
+   </a>
+   <a href="https://www.instagram.com/kudi.cafe/" target="_blank" rel="noopener noreferrer" aria-label="KUDI Café on Instagram" title="Instagram">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.7" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
+   </a>
+ </aside>
 }
